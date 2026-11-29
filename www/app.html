@@ -2304,8 +2304,8 @@ thm();
 /* --- settings: user name, hide accent colours --- */
 function decoSet(lib){const seg=lib.querySelector('.thSeg');if(!seg||lib.querySelector('#wzUser'))return;const card=seg.parentElement;
 [...card.querySelectorAll('div')].forEach(d=>{if(/^Accent colour$|keep their normal colours/.test(d.textContent.trim()))d.style.display='none'});const sw=card.querySelector('.thSw');if(sw)sw.style.display='none';
-card.insertAdjacentHTML('beforebegin','<div id="wzUser" class="wzset"><b>Your name</b><div class="wzsd">Shown in the greeting on the home screen, e.g. “Good afternoon, Varun”.</div><div class="wzrow"><input id="wzUN" maxlength="40" placeholder="e.g. Varun" aria-label="Your name"><button type="button" id="wzUS">Save</button></div></div>');
-const i=lib.querySelector('#wzUN');i.value=uName();lib.querySelector('#wzUS').onclick=()=>{try{localStorage.setItem('psyUser',i.value.trim())}catch(e){}try{say('Name saved')}catch(e){}const o=$('psyHome');if(o)deco(o)}}
+card.insertAdjacentHTML('beforebegin','<div id="wzGS"></div><div id="wzUser" class="wzset"><b>Your name</b><div class="wzsd">Shown in the greeting on the home screen, e.g. “Good afternoon, Varun”.</div><div class="wzrow"><input id="wzUN" maxlength="40" placeholder="e.g. Varun" aria-label="Your name"><button type="button" id="wzUS">Save</button></div></div>');
+setTimeout(()=>{try{gsCard()}catch(e){}},0);const i=lib.querySelector('#wzUN');i.value=uName();lib.querySelector('#wzUS').onclick=()=>{try{localStorage.setItem('psyUser',i.value.trim())}catch(e){}try{say('Name saved')}catch(e){}const o=$('psyHome');if(o)deco(o)}}
 new MutationObserver(()=>{const l=$('psyLib');if(l){decoSet(l);try{backupTab(l)}catch(e){}const u=l.querySelector('#wzUser');if(u)examCard(l,u.nextElementSibling||u)}}).observe(B,{childList:true,subtree:true});
 
 /* --- report format choice, done sheet, PIN auto-unlock (v47) --- */
@@ -2350,9 +2350,9 @@ g2('wzEV').onclick=()=>{try{localStorage.setItem('psyExam',JSON.stringify({name:
 const lastBk=()=>{try{return +localStorage.getItem('psyLastBackup')||0}catch(e){return 0}};
 function backupTab(lib){const out=lib.querySelector('#bkOut');if(!out||lib.querySelector('#wzDrv'))return;const card=out.parentElement;
 out.insertAdjacentHTML('beforebegin','<button type="button" id="wzDrv" class="wz1 wzfull" style="margin:10px 0 8px">Back up to Google Drive</button>');
-lib.querySelector('#wzDrv').onclick=()=>{window.__wzDrive=1;out.click()};setTimeout(()=>{try{gsCard()}catch(e){}},0);
+lib.querySelector('#wzDrv').onclick=()=>{window.__wzDrive=1;out.click()};
 const inb=lib.querySelector('#bkIn');if(inb)inb.textContent='Merge from a backup file';
-const lb=lastBk();card.insertAdjacentHTML('afterend','<div id="wzGS"></div><div class="wzset" id="wzSync"><b>Backup file</b><div class="wzsd" style="margin-bottom:6px'+((!lb||Date.now()-lb>7*864e5)?';color:#b54a35;font-weight:600':'')+'">Last backup: '+(lb?new Date(lb).toLocaleString([], {day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})+(Date.now()-lb>7*864e5?' · over a week ago, back up soon':''):'never · back up soon')+'</div>'
+const lb=lastBk();card.insertAdjacentHTML('afterend','<div class="wzset" id="wzSync"><b>Backup file</b><div class="wzsd" style="margin-bottom:6px'+((!lb||Date.now()-lb>7*864e5)?';color:#b54a35;font-weight:600':'')+'">Last backup: '+(lb?new Date(lb).toLocaleString([], {day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})+(Date.now()-lb>7*864e5?' · over a week ago, back up soon':''):'never · back up soon')+'</div>'
 +'<ol class="wzol"><li>On the device where you worked, tap <b>Back up to Google Drive</b> and choose <b>Drive</b> in the share sheet.</li><li>On the other device, download that file from Google Drive and tap <b>Merge from a backup file</b>.</li></ol><div class="wzsd">Merging only adds new cases and reports and updates older copies; nothing is deleted, so you can merge in both directions.</div></div>')}
 const _say2=window.say;window.say=function(m){const r=_say2.apply(this,arguments);try{if(m==='Backup ready'){try{localStorage.setItem('psyLastBackup',String(Date.now()))}catch(e){}
  if(window.__wzDrive){window.__wzDrive=0;setTimeout(()=>{const sv=$('psySaved'),sh=sv&&sv.querySelector('#svShare');if(sh)sh.click();else doneSheet('Backup file downloaded')},300)}}

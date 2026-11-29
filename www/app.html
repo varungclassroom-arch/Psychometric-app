@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="app-version" content="49">
+<html lang="en"><head><meta charset="utf-8"><meta name="app-version" content="50">
 <script>/*psyTheme*/(function(){try{var t=JSON.parse(localStorage.getItem('psyTheme')||'{}'),A={indigo:['#4f46e5','#06b6d4','#1e1b8f'],teal:['#0f766e','#0ea5e9','#134e4a'],rose:['#be123c','#f97316','#881337'],emerald:['#047857','#84cc16','#064e3b'],slate:['#334155','#64748b','#0f172a']},a=A[t.a]||A.indigo,r=document.documentElement;r.style.setProperty('--g1',a[0]);r.style.setProperty('--g2',a[1]);r.style.setProperty('--h0',a[2]);if(t.m==='dark'||(t.m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))r.setAttribute('data-mode','dark')}catch(e){}})()</script><script>try{if(localStorage.getItem('psyPin'))document.documentElement.className+=' locked'}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>/*!
@@ -2372,6 +2372,7 @@ async function gToken(interactive){if(gTok&&Date.now()<gExp-60000)return gTok;if
  const G=NATG();if(nat&&!G)throw new Error('Please install the latest app version (APK) to use Google sign-in on this phone.');if(G){if(!gInit){await G.initialize({clientId:GCID,scopes:['profile','email','https://www.googleapis.com/auth/drive.file'],grantOfflineAccess:false});gInit=true}
   let a=null;if(!interactive){try{a=await G.refresh()}catch(e){a=null}}if(!a||!a.accessToken){if(!interactive)throw new Error('signin');const u=await G.signIn();a=u.authentication;gset({email:u.email,name:u.name||u.givenName||''})}
   gTok=a.accessToken;gExp=Date.now()+50*60000;return gTok}
+ if(!/^https:\/\/varungclassroom-arch\.github\.io$/.test(location.origin)&&!/^http:\/\/localhost(:\d+)?$/.test(location.origin))throw new Error('Google sign-in works only in the installed app or at varungclassroom-arch.github.io/Psychometric-app. This copy was opened from a file, so Google blocks it.');
  await gisLoad();return new Promise((res,rej)=>{const tc=google.accounts.oauth2.initTokenClient({client_id:GCID,scope:GSC,prompt:interactive?'select_account':'',callback:async r=>{if(r.error)return rej(new Error(r.error));gTok=r.access_token;gExp=Date.now()+(+r.expires_in||3600)*1000;
   if(!gst()||!gst().email){try{const u=await(await fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:'Bearer '+gTok}})).json();gset({email:u.email,name:u.name||''})}catch(e){}}res(gTok)},error_callback:e=>rej(new Error(e&&e.type==='popup_closed'?'Sign-in was cancelled.':'Google sign-in failed.'))});tc.requestAccessToken()})}
 const gfetch=async(u,o)=>{const t=await gToken(false).catch(()=>gToken(true));const r=await fetch(u,Object.assign({},o,{headers:Object.assign({Authorization:'Bearer '+t},(o&&o.headers)||{})}));if(!r.ok)throw new Error('Google Drive error '+r.status);return r};

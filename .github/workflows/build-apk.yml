@@ -24,6 +24,15 @@ jobs:
         run: npx capacitor-assets generate --android
       - name: Sync web files
         run: npx cap sync android
+      - name: Sign with the repository key (fixed SHA-1 for updates and Google sign-in)
+        run: |
+          cat >> android/app/build.gradle <<'GRADLE'
+
+          android.signingConfigs.debug.storeFile = rootProject.file('../debug.keystore')
+          android.signingConfigs.debug.storePassword = 'android'
+          android.signingConfigs.debug.keyAlias = 'androiddebugkey'
+          android.signingConfigs.debug.keyPassword = 'android'
+          GRADLE
       - name: Use fixed signing key
         run: |
           mkdir -p ~/.android

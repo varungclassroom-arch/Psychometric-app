@@ -4,5 +4,16 @@
  "webDir": "www",
  "android": {
   "allowMixedContent": false
+ },
+ "plugins": {
+  "GoogleAuth": {
+   "scopes": [
+    "profile",
+    "email",
+    "https://www.googleapis.com/auth/drive.file"
+   ],
+   "serverClientId": "102376951968-3jhp87sgpokuev7ebdfj12s74pd7n0pk.apps.googleusercontent.com",
+   "forceCodeForRefreshToken": false
+  }
  }
 }

@@ -2361,14 +2361,14 @@ function homeBanner(o){const b=o.querySelector('.hm-body');if(!b||o.querySelecto
  o.querySelector('#wzBk').onclick=()=>{const s=o.querySelector('#hmSet');if(s)s.click();setTimeout(()=>{const t=[...document.querySelectorAll('#psyLib button')].find(x=>x.textContent.trim()==='Backup');if(t)t.click()},250)}}
 
 /* --- v49: Google sign-in and Drive sync of cases --- */
-const GCID=(window.PSY_GOOGLE_CLIENT_ID||'').trim(),GSC='https://www.googleapis.com/auth/drive.file email profile';
+const GCID=(window.PSY_GOOGLE_CLIENT_ID||'102376951968-3jhp87sgpokuev7ebdfj12s74pd7n0pk.apps.googleusercontent.com').trim(),GSC='https://www.googleapis.com/auth/drive.file email profile';
 const SYF='Psychometric_Cases_Sync.json';
 const gst=()=>{try{return JSON.parse(localStorage.getItem('psyGoogle')||'null')}catch(e){return null}},gset=o=>{try{if(o)localStorage.setItem('psyGoogle',JSON.stringify(o));else localStorage.removeItem('psyGoogle')}catch(e){}};
 const NATG=()=>{try{return nat&&Capacitor.Plugins&&Capacitor.Plugins.GoogleAuth}catch(e){return null}};
 let gTok=null,gExp=0,gInit=false;
 function gisLoad(){return new Promise((res,rej)=>{if(window.google&&google.accounts&&google.accounts.oauth2)return res();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=()=>res();s.onerror=()=>rej(new Error('Could not reach Google. Check the internet connection.'));document.head.appendChild(s)})}
 async function gToken(interactive){if(gTok&&Date.now()<gExp-60000)return gTok;if(!/apps\.googleusercontent\.com$/.test(GCID))throw new Error('Google sign-in is not set up in this version yet.');
- const G=NATG();if(G){if(!gInit){await G.initialize({clientId:GCID,scopes:['profile','email','https://www.googleapis.com/auth/drive.file'],grantOfflineAccess:false});gInit=true}
+ const G=NATG();if(nat&&!G)throw new Error('Please install the latest app version (APK) to use Google sign-in on this phone.');if(G){if(!gInit){await G.initialize({clientId:GCID,scopes:['profile','email','https://www.googleapis.com/auth/drive.file'],grantOfflineAccess:false});gInit=true}
   let a=null;if(!interactive){try{a=await G.refresh()}catch(e){a=null}}if(!a||!a.accessToken){if(!interactive)throw new Error('signin');const u=await G.signIn();a=u.authentication;gset({email:u.email,name:u.name||u.givenName||''})}
   gTok=a.accessToken;gExp=Date.now()+50*60000;return gTok}
  await gisLoad();return new Promise((res,rej)=>{const tc=google.accounts.oauth2.initTokenClient({client_id:GCID,scope:GSC,prompt:interactive?'select_account':'',callback:async r=>{if(r.error)return rej(new Error(r.error));gTok=r.access_token;gExp=Date.now()+(+r.expires_in||3600)*1000;

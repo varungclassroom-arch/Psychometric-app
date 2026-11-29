@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="app-version" content="51">
+<html lang="en"><head><meta charset="utf-8"><meta name="app-version" content="52">
 <script>/*psyTheme*/(function(){try{var t=JSON.parse(localStorage.getItem('psyTheme')||'{}'),A={indigo:['#4f46e5','#06b6d4','#1e1b8f'],teal:['#0f766e','#0ea5e9','#134e4a'],rose:['#be123c','#f97316','#881337'],emerald:['#047857','#84cc16','#064e3b'],slate:['#334155','#64748b','#0f172a']},a=A[t.a]||A.indigo,r=document.documentElement;r.style.setProperty('--g1',a[0]);r.style.setProperty('--g2',a[1]);r.style.setProperty('--h0',a[2]);if(t.m==='dark'||(t.m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))r.setAttribute('data-mode','dark')}catch(e){}})()</script><script>try{if(localStorage.getItem('psyPin'))document.documentElement.className+=' locked'}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>/*!
@@ -517,7 +517,7 @@ items.forEach((it,i)=>{const chain=i>0&&items[i-1].keep;let im;
 while((im=imgs[ni])&&i>=im.a){const sep=since>=need,fits=cur+im.h<=CAP-1;if(i>=im.hard){putImg(!sep);continue}if(i>im.a&&chain)break;let rem=0;for(let j=i;j<im.hard&&j<items.length;j++)rem+=items[j].h;if(pg>1&&sep&&fits&&(i===im.a||cur<=5||cur+rem<CAP-1)){putImg(false);continue}break}
 b+=it.xml;cur+=it.h;since+=it.h;while(cur>CAP){cur-=CAP;pg++}});
 while(ni<imgs.length)b+=imgs[ni++].xml;
-{const k=b.lastIndexOf('<w:p><w:pPr>');if(k>=0&&b.indexOf('<w:keepNext/>',k)<0)b=b.slice(0,k)+'<w:p><w:pPr><w:keepNext/>'+b.slice(k+12)}
+{const k=b.lastIndexOf('<w:p><w:pPr>');if(k>=0){let t=b.slice(k).replace(/<w:keepNext\/>|<w:keepLines\/>/g,'');t=/^<w:p><w:pPr><w:pStyle [^>]*\/>/.test(t)?t.replace(/^(<w:p><w:pPr><w:pStyle [^>]*\/>)/,'$1<w:keepNext/><w:keepLines/>'):t.replace('<w:p><w:pPr>','<w:p><w:pPr><w:keepNext/><w:keepLines/>');b=b.slice(0,k)+t}}
 b+=PP(RP('Examined by',1,1),{keep:1,before:318,jc:'left'});
 const sid='rId'+(++n);zip.file(`word/media/img${n}.png`,Uint8Array.from(atob(psyExam().sig||SIG),c=>c.charCodeAt(0)));rels.push(`<Relationship Id="${sid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/img${n}.png"/>`);
 b+=SIGP(sid,n);
